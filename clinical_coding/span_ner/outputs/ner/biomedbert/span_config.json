@@ -1,0 +1,26 @@
+{
+ "max_length": 512,
+ "focus": 256,
+ "lookback": 128,
+ "max_header": 16,
+ "use_section": true,
+ "max_width": 8,
+ "hidden": 256,
+ "base_model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+ "dev_window_metrics": {
+  "eval_loss": 0.019391905516386032,
+  "eval_precision": 0.8091322603219034,
+  "eval_recall": 0.8085664335664335,
+  "eval_f1": 0.8088492479888073,
+  "eval_runtime": 0.4046,
+  "eval_samples_per_second": 543.749,
+  "eval_steps_per_second": 9.886,
+  "epoch": 8.0
+ },
+ "features": [
+  "dict_seen",
+  "dict_rate",
+  "dict_log_occ",
+  "crosses_newline"
+ ]
+}

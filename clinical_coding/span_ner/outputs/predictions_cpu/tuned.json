@@ -1,0 +1,8 @@
+{
+ "linker": "cpu",
+ "dev_link_acc_gold_spans": 0.879149377593361,
+ "dev_gold_in_candidates": 0.9655947441217151,
+ "tau_tuned_on": "dev gold spans (fallback)",
+ "dev_e2e_f1": 0.893039964077234,
+ "abstain_tau": 0.4
+}

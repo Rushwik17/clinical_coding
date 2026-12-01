@@ -1,0 +1,26 @@
+{
+ "max_length": 512,
+ "focus": 256,
+ "lookback": 128,
+ "max_header": 16,
+ "use_section": true,
+ "max_width": 8,
+ "hidden": 256,
+ "base_model": "emilyalsentzer/Bio_ClinicalBERT",
+ "dev_window_metrics": {
+  "eval_loss": 0.01817180961370468,
+  "eval_precision": 0.7918696455568621,
+  "eval_recall": 0.8241258741258741,
+  "eval_f1": 0.8076758331191638,
+  "eval_runtime": 0.478,
+  "eval_samples_per_second": 539.764,
+  "eval_steps_per_second": 10.461,
+  "epoch": 8.0
+ },
+ "features": [
+  "dict_seen",
+  "dict_rate",
+  "dict_log_occ",
+  "crosses_newline"
+ ]
+}

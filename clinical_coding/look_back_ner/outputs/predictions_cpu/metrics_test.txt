@@ -1,0 +1,27 @@
+Split: test | gold entities 23234 | predicted entities 23478
+
+Entity Recognition (exact span)
+  Precision 0.7760  Recall 0.7842  F1 0.7801
+  (lenient overlap: P 0.8977 R 0.9013 F1 0.8995)
+
+Concept Linking (on exactly matched spans)
+  Accuracy SNOMED CT id : 0.8842   (no abstention: 0.8986)
+  Accuracy UMLS CUI     : 0.8873
+
+End-to-End (span + id)
+  SNOMED : P 0.7624  R 0.6934  F1 0.7262
+  SNOMED (no abstention): P 0.6974  R 0.7047  F1 0.7010
+  CUI    : P 0.7658  R 0.6968  F1 0.7297
+
+  spans from ner      :  23478 | span precision 0.7760
+
+Negation breakdown (gold mentions tagged by the rule engine)
+  negated   gold   3172 | span recall 0.8421 | e2e recall 0.7645
+  affirmed  gold  20062 | span recall 0.7750 | e2e recall 0.6821
+  pipeline flags 0.8162 of rule-negated matched gold spans as negated
+
+Comparison with report.pdf (NER F1 | link acc SNOMED | link acc CUI | E2E F1)
+  A  Encoder+Linker (SNOMED)   0.8079 | 0.5193 |   -    | 0.4196
+  C  Full UMLS pipeline        0.8137 | 0.5660 | 0.6096 | 0.4965
+  look_back_ner predictions_cpu 0.7801 | 0.8842 | 0.8873 | 0.7262 (CUI 0.7297)
+  NOTE: report numbers may come from a held-out slice of the training notes; these are on the official test notes.

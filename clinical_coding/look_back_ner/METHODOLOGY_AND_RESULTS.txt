@@ -1,0 +1,581 @@
+=====================================================================================
+ CLINICAL CODING OF DISCHARGE SUMMARIES: LOOK-BACK NER + CONTEXT-AWARE CONCEPT LINKING
+ Methodology and results (Task 2: SNOMED CT ids, Task 3: UMLS CUIs)
+=====================================================================================
+
+Contents
+  1. Task and data
+  2. Overview of the pipeline
+  3. Phase 1: Entity recognition (look-back NER)
+  4. Phase 2: Concept linking (SNOMED CT, then UMLS CUI)
+  5. Phase 3: Negation and assertion handling
+  6. Tuning on the dev notes
+  7. Evaluation protocol
+  8. Results
+  9. Error analysis
+ 10. Limitations and possible next steps
+ 11. Reproducing the run / files
+
+
+-------------------------------------------------------------------------------------
+1. TASK AND DATA
+-------------------------------------------------------------------------------------
+Input:  free-text hospital discharge summaries (MIMIC-style notes).
+Output: every clinical concept mention, given as a character span (start, end), and
+        linked to
+          - a SNOMED CT concept id (Task 2), and
+          - a UMLS CUI (Task 3).
+
+Data used (Data/ folder):
+  training-notes.csv / train-annotations.csv   204 notes, 51,574 annotated mentions,
+                                               5,336 distinct SNOMED CT codes
+  test-notes.csv / test-annotations.csv        68 notes, 23,234 annotated mentions,
+                                               4,082 distinct SNOMED CT codes
+  UMLS.csv                                     UMLS concept strings (SNOMEDCT_US and
+                                               other English vocabularies)
+
+Useful properties of the data that shaped the design:
+  - Notes are long: on average 9,557 characters (train) and 12,356 characters (test),
+    i.e. several thousand word-pieces. A 512-token model cannot see a whole note.
+  - Mentions are short: mean 9.6 characters, median 8.
+  - 85.4% of test mentions have a surface form (normalised text) that also occurs as
+    an annotated mention in the training notes. A dictionary of training annotations
+    is therefore a very strong linking signal.
+  - 8.4% of test mentions have a gold code never seen in training (1,288 of the 4,082
+    distinct test codes are unseen), so a dictionary alone is not enough; a
+    terminology-wide retriever is still needed.
+  - The gold annotations link negated mentions to the POSITIVE finding code
+    ("no [chest pain]" is annotated with the chest pain code). Negation must
+    therefore be detected and reported, but negated mentions must NOT be dropped.
+
+Splits created by 01_prepare_data.py (seed 42):
+  train  184 notes   (official training notes minus dev)
+  dev     20 notes   (10% of the official training notes; used for early stopping and
+                      for every tuned setting)
+  test    68 notes   (official test notes; used only for the final run and scoring)
+  The 184 train notes are further split into 5 folds (f0..f4) to build out-of-fold
+  dictionary features (see 4.2). The split is by NOTE, so no text from one note can
+  appear on both sides of a split.
+
+
+-------------------------------------------------------------------------------------
+2. OVERVIEW OF THE PIPELINE
+-------------------------------------------------------------------------------------
+
+  note text
+     |
+     v
+  [Phase 1] Look-back NER ensemble (Bio_ClinicalBERT + BiomedBERT)
+     |        -> mention spans
+     v
+  [Phase 2a] Candidate generation (per mention, up to 32 SNOMED CT codes)
+     |        - exact training dictionary
+     |        - fuzzy training dictionary (SapBERT nearest training surface forms)
+     |        - SapBERT dense retrieval over SNOMED CT + UMLS synonyms
+     |          (raw mention and abbreviation-expanded mention)
+     v
+  [Phase 2b] Listwise context reranker (cross-encoder, top 24 candidates)
+     v
+  [Phase 2c] Score fusion (reranker + dictionary features, weights tuned on dev)
+     |        -> best SNOMED CT code + confidence
+     |        -> abstain if confidence < tau (tuned on dev)
+     |        -> SNOMED CT code mapped to UMLS CUI
+     v
+  [Phase 3] Negation / assertion (NegEx/ConText rules + clinical assertion BERT)
+     v
+  output: span, SNOMED CT id, CUI, concept name, semantic tag, confidence,
+          negated flag, negation cue, assertion category, post-coordinated
+          SNOMED CT expression for negated findings, section header
+
+Stages and scripts:
+  01_prepare_data.py         splits, gold files, out-of-fold mention dictionary
+  02_build_snomed_index.py   SNOMED CT concept table + SapBERT index
+  03_train_lookback_ner.py   train one look-back NER model (run once per encoder)
+  04_make_linker_data.py     out-of-fold candidate lists for reranker training
+  05_train_reranker.py       listwise reranker
+  06_tune_on_dev.py          ensemble choice, fusion weights, gazetteer, abstention
+  07_run_pipeline.py         end-to-end run on the test notes
+  08_evaluate.py             metrics
+  09_negation_audit.py       sample for manual negation checking
+
+
+-------------------------------------------------------------------------------------
+3. PHASE 1: ENTITY RECOGNITION (LOOK-BACK NER)
+-------------------------------------------------------------------------------------
+
+3.1 Problem with the earlier NER
+  The earlier pipeline (task2a) cut every note into overlapping 512-token chunks and
+  let later chunks overwrite the predictions of earlier ones. A token close to the
+  start of a chunk was therefore predicted with almost no left context, and entities
+  could be split across chunk edges (an error class listed in report.pdf). The old
+  training script also kept only 12 chunks per note and split train/dev by chunk, so
+  overlapping text from the same note leaked into model selection.
+
+3.2 Look-back windowing
+  Each note is tokenised once (with character offsets). It is then covered by
+  non-overlapping FOCUS blocks of 256 word-pieces. For every focus block a model
+  input is built as:
+
+     [CLS] section : <header> [SEP]  <look-back context>  FOCUS  <look-ahead context> [SEP]
+
+  - Look-back: up to 128 word-pieces immediately before the focus block.
+  - Look-ahead: the rest of the 512-token budget after the focus block.
+  - At the end of a note, unused look-ahead budget is spent looking further back.
+  - Only FOCUS tokens receive a training loss (all other positions are labelled -100)
+    and only FOCUS predictions are kept at inference time. Every token of the note is
+    therefore predicted exactly once, always with at least 128 tokens of left context
+    (except at the very start of the note) and as much right context as fits.
+
+  Section header ("look back" to the nearest header):
+  - Section headers are lines of the form "Header:" (e.g. "Physical Exam:",
+    "Pertinent Results:", "Brief Hospital Course:"), found with a regular expression.
+  - The header nearest BEFORE the focus block is prepended to the window (max 16
+    word-pieces), even when it is thousands of characters earlier and outside the
+    window. This tells the model whether it is in a lab table, an exam, the history,
+    the discharge instructions etc., which disambiguates short tokens such as "ra",
+    "cl", "mg", "pt", "k".
+
+  Window settings (lookback_config.json): max_length 512, focus 256, lookback 128,
+  max_header 16, use_section true.
+
+3.3 Labels
+  BIO tagging with a single entity type: O, B-ENT, I-ENT. Character-level gold spans
+  are projected onto word-pieces: a word-piece is B-ENT if it contains the first
+  character of a gold span, I-ENT if it lies inside a span, O otherwise.
+
+3.4 Training
+  - Two encoders, each trained separately with the same recipe:
+      Bio_ClinicalBERT  (emilyalsentzer/Bio_ClinicalBERT), learning rate 4e-5
+      BiomedBERT        (microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext),
+                        learning rate 5e-5
+  - All windows of all 184 train notes are used, tiled at two offsets (0 and 128
+    word-pieces) as data augmentation, so each token is seen in two different
+    window positions. Dev windows use offset 0 only.
+  - 8 epochs, batch 8 per GPU x 4 GPUs (effective 32), linear schedule with 10%
+    warm-up, weight decay 0.01, fp16, gradient checkpointing, 4x RTX 2080 Ti with
+    torchrun / Hugging Face Trainer.
+  - Model selection: the checkpoint with the best dev seqeval F1 (computed on focus
+    tokens of the dev windows) is kept.
+  - Bio_ClinicalBERT training took about 4 minutes (237 s).
+
+3.5 Inference and ensembling
+  - Word-piece probabilities (O, B, I) from each model are projected onto "units":
+    words and punctuation marks (regex \w+|[^\w\s]). A unit that starts inside a
+    word-piece can only continue that word-piece's label. Units make models with
+    different tokenisers comparable.
+  - The ensemble averages the unit probabilities of its members.
+  - Decoding: argmax per unit, then BIO decoding with repair (an I after an O starts
+    a new entity instead of being dropped). Each span gets a confidence = mean of
+    (1 - P(O)) over its units.
+
+3.6 Gazetteer (optional recall boost)
+  Training surface forms with a high annotation rate (how often the form is
+  annotated when it occurs in a training note) can be added as extra spans where the
+  NER found nothing. The rate threshold was tuned on dev (values 0.4 ... 0.95 or off).
+  On the real run the dev tuning chose OFF: the NER models were already better than
+  the dictionary at deciding which occurrences are annotated.
+
+
+-------------------------------------------------------------------------------------
+4. PHASE 2: CONCEPT LINKING (SNOMED CT, THEN UMLS CUI)
+-------------------------------------------------------------------------------------
+
+The linker predicts a SNOMED CT code for each span (the unit used by the gold
+annotations) and then maps it to a UMLS CUI. One linker therefore serves both Task 2
+and Task 3.
+
+4.1 SNOMED CT concept index (02_build_snomed_index.py)
+  - All English SNOMEDCT_US rows of UMLS.csv are read. For every SNOMED CT code:
+      * its CUI (preferring active, non-suppressed rows and preferred term types);
+      * its fully specified name (FSN), preferred term and semantic tag, e.g.
+        "Chest pain (finding)" -> tag "finding".
+  - Restriction to relevant hierarchies: only semantic tags that occur at least 5
+    times in the training gold are kept (finding, procedure, disorder, body
+    structure, morphologic abnormality, regime/therapy, cell structure), plus every
+    gold code. This removes organisms, products, geographic locations etc., which
+    would otherwise produce many wrong nearest neighbours.
+  - Synonym enrichment: every code also receives the English strings of its CUI from
+    other UMLS vocabularies (MTH, MSH, NCI, CHV, MDR, MEDLINEPLUS, HPO, RXNORM,
+    ICD10CM, MEDCIN, RCD, LNC), which adds lay terms, abbreviations and lab names
+    that SNOMED CT lacks. CUIs shared by more than 3 codes are not expanded (too
+    ambiguous). At most 40 normalised strings per code; SNOMED strings come first.
+  - Result: 235,860 SNOMED CT codes, 697,074 index strings. 99.9% of the test gold
+    codes are in the index.
+  - Every string is embedded with SapBERT (cambridgeltl/SapBERT-from-PubMedBERT-fulltext,
+    [CLS] pooling as in the SapBERT paper, L2-normalised, stored in fp16). Encoding is
+    sharded over the 4 GPUs.
+
+4.2 Mention dictionary and leakage control (01_prepare_data.py)
+  - From the training annotations: normalised surface form -> {code: count}. A second,
+    more aggressive normalisation (norm2) is used as a fallback lookup.
+  - For each surface form the dictionary also records how often it occurs in the
+    note text and how often that occurrence is annotated (annotation rate, used by
+    the gazetteer).
+  - The counts are stored per note group (f0..f4 and dev). Each consumer only sees
+    the groups it is allowed to see:
+        reranker training mentions in fold k  -> dictionary built from the other folds
+        dev mentions                         -> dictionary from all train folds
+        test mentions                        -> dictionary from all training notes
+    This way the reranker and the fusion weights learn how reliable the dictionary is
+    on mentions it has NOT seen, which is the situation at test time.
+  - On the official test set, a plain dictionary (most frequent code of the surface
+    form) already links 77.5% of gold mentions correctly; for surface forms seen in
+    training it is 90.7% accurate.
+
+4.3 Candidate generation (linking.py, CandidateGenerator)
+  For each mention the union of three sources is formed (unit = SNOMED CT code):
+    1. Exact dictionary: codes the training annotations used for this surface form.
+       Features: dict_prob (share of the form's annotations that used this code),
+       dict_logcnt (log(1 + count)).
+    2. Fuzzy dictionary: the 10 nearest training surface forms by SapBERT cosine
+       similarity (minimum 0.80), and their codes. Catches spelling and format
+       variants ("wbcs", "b/l le edema"). Features: fuzzy (similarity), fuzzy_logcnt.
+    3. SapBERT dense retrieval over the index (top 32 codes after max-pooling over
+       each code's strings), queried twice:
+         - with the raw normalised mention (feature sap_raw), and
+         - with an abbreviation-expanded mention (feature sap_exp).
+       The abbreviation table combines ~250 curated discharge-summary abbreviations
+       ("nad" -> "no acute distress", "rrr" -> "regular rate and rhythm", ...) and
+       abbreviations mined from training (short single-word forms with >= 3
+       annotations whose most frequent code covers >= 80% of them). The raw query is
+       always kept, so a wrong expansion cannot remove the right candidate.
+       Feature sap = max(sap_raw, sap_exp). Dictionary-only candidates get their exact
+       SapBERT similarity computed so every candidate has all features.
+    Also a code prior: log(1 + training frequency of the code).
+  Candidates are pre-sorted by a simple score (sap + 2 dict_prob + 0.5 fuzzy +
+  0.1 prior) and the top 32 are kept.
+
+  Candidate recall (gold code among the candidates), gold mentions:
+                  R@1     R@5     R@10    R@16    R@24    R@32
+    dev        0.8608  0.9483  0.9601  0.9644  0.9685  0.9704
+    train(OOF) 0.8521  0.9470  0.9596  0.9644  0.9677  0.9701
+  (The report's SapBERT retriever reached R@20 of about 0.72.)
+
+4.4 Listwise context reranker (05_train_reranker.py)
+  - Cross-encoder initialised from BiomedBERT
+    (microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext) with a linear
+    scoring head on [CLS].
+  - Query text = mention, section header and 120 characters of context on each side:
+        "<mention> [SEP] section: <header> [SEP] <left context> << <mention> >> <right context>"
+  - Candidate text = SNOMED CT name plus up to three synonyms:
+        "<FSN> | <syn1> ; <syn2> ; <syn3>"
+  - Each training example is one gold mention with its top 24 out-of-fold candidates;
+    if the gold code is missing it replaces the last candidate (gold forced into the
+    list, then shuffled). The loss is softmax cross-entropy over the 24 scores of a
+    mention (listwise), so the model learns to separate the gold code from realistic
+    hard negatives produced by the same generator, using the context.
+  - To avoid very frequent mentions dominating (e.g. hundreds of "wbc"), at most 8
+    identical (mention, gold code, section) examples are kept.
+  - 2 epochs, lr 2e-5, 4 mentions per GPU x 4 GPUs, gradient accumulation 2
+    (effective 32 mentions = 768 pairs per update), max pair length 160, fp16,
+    gradient checkpointing, DDP. About 2,216 steps and 16 minutes per epoch.
+  - Dev accuracy after each epoch (the best epoch is saved):
+        epoch 1: acc 0.8672 (0.8954 when the gold code is in the list)
+        epoch 2: acc 0.8880 (0.9168 when the gold code is in the list)
+    The gold code is among the 24 candidates for 96.85% of dev mentions.
+
+4.5 Score fusion and choice (06_tune_on_dev.py, linking.fuse)
+  For each candidate:
+     score = w_ce * reranker_logit + w_dp * dict_prob + w_dl * dict_logcnt
+             + w_sap * sap + w_fz * fuzzy + w_pr * prior
+  The weights are chosen by grid search (1,440 combinations) to maximise dev linking
+  accuracy on gold spans. Selected weights:
+     reranker 1.0, dict_prob 4, fuzzy 4, dict_logcnt 0, sap 0, prior 0
+  i.e. the reranker decides, nudged towards codes the training dictionary (exact or
+  fuzzy) has used for this surface form. SapBERT similarity enters only through the
+  candidate list and the reranker.
+
+  Dev linking accuracy on gold spans:
+     SapBERT similarity only                     0.6596
+     dictionary first, then SapBERT              0.8795
+     reranker only                               0.8880
+     fused (selected weights)                    0.9039
+     gold code among candidates (upper bound)    0.9704
+
+  The chosen code's confidence (link_score) is its softmax probability over the fused
+  scores of all candidates.
+
+4.6 Abstention
+  If link_score < tau, the span is still output but without a code. tau was tuned on
+  dev end-to-end F1 over 0, 0.05, ..., 0.9; the chosen value was 0.9. Abstention
+  trades a little recall for a lot of precision (see 8.3).
+
+4.7 SNOMED CT -> UMLS CUI
+  The chosen SNOMED CT code is mapped to its CUI with the code -> CUI table built in
+  4.1. 99.86% of the test gold codes have a CUI. Task 3 predictions are therefore
+  exactly the Task 2 predictions translated to CUIs.
+
+
+-------------------------------------------------------------------------------------
+5. PHASE 3: NEGATION AND ASSERTION HANDLING
+-------------------------------------------------------------------------------------
+
+5.1 Why negation is tagged, not removed
+  The gold annotations code negated mentions with the positive concept, so negated
+  mentions stay in the output (removing them would lower recall). Each mention is
+  instead labelled with its assertion status, and negated findings get a
+  post-coordinated SNOMED CT expression that states the finding is known to be absent.
+
+5.2 Rule engine (NegEx / ConText style, negation.py)
+  - Pre-negation triggers before the mention, e.g. "no", "not", "denies", "without",
+    "negative for", "no evidence of", "free of", "absence of", "r/o", "no history of".
+  - Post-negation triggers after the mention, e.g. "was ruled out", "is negative",
+    "not seen", "not identified", "(-)", "absent". A post trigger followed by "for"
+    is skipped ("X was negative for Y" negates Y, not X).
+  - Pseudo-negations that must not trigger: "no change", "no interval change",
+    "gram negative", "not only", "no longer", "cannot rule out", "no acute distress"...
+  - Scope terminators: "but", "however", "except", "aside from", "due to",
+    "secondary to", "presented", "reports", "with" ...
+  - Scope: the same sentence and at most 8 words before (4 words after for post
+    triggers), so "Denies fever, chills, nausea or vomiting" negates all four while
+    the next sentence is not affected.
+  - A sentence splitter adapted to these notes: wrapped lines (one trailing space
+    before a newline) are not sentence breaks; full stops, blank lines, list bullets,
+    ";", separator lines, sub-headers such as "CV:" or "Ext-", hard line ends and
+    all-caps exam lines are.
+  - Other ConText categories from triggers and section headers:
+      historical   ("history of", "s/p", "prior", or section Past Medical History)
+      hypothetical ("if", "return if", "watch for", or Discharge Instructions)
+      possible     ("possible", "concern for", "likely", "rule out", "consistent with")
+      family       ("family history of", "mother with", or section Family History)
+  - Intrinsically negative findings ("afebrile", "no acute distress", "non-tender",
+    "NAD", "unremarkable", "No abnormality detected") are flagged
+    intrinsic_negative and are NOT negated again: the finding itself is present.
+
+5.3 Assertion model
+  bvanaken/clinical-assertion-negation-bert (trained on i2b2-2010 assertions; labels
+  PRESENT, ABSENT, POSSIBLE). The mention is marked with [entity] tags inside its
+  sentence, as the model card prescribes.
+
+5.4 Combining rules and model
+  - Rule cue found:   negated unless the model clearly disagrees (P(absent) < 0.2).
+  - No rule cue:      negated only if the model is very confident (P(absent) >= 0.95).
+  - Intrinsic negative findings are never marked negated.
+  - "possible" is set by a rule cue or P(possible) > 0.5.
+  - Final assertion priority: absent > family > possible > hypothetical > historical
+    > present.
+
+5.5 Outputs per mention
+  negated, neg_cue, negation_score, model_p_absent, intrinsic_negative, historical,
+  hypothetical, possible, family, assertion, and for negated findings
+     snomed_postcoordinated = 413350009 : { 246090004 = <code> , 408729009 = 410516002 }
+  (Finding with explicit context; Associated finding = <code>; Finding context =
+  Known absent).
+
+
+-------------------------------------------------------------------------------------
+6. TUNING ON THE DEV NOTES (06_tune_on_dev.py)
+-------------------------------------------------------------------------------------
+Nothing is tuned on the test notes. On the 20 dev notes the script chooses, in order:
+  1. Fusion weights (dev linking accuracy on gold spans)        -> see 4.5
+  2. NER ensemble members (dev exact-span F1 over all subsets)  -> both models
+                                                                  (dev NER F1 0.7944)
+  3. Gazetteer annotation-rate threshold (dev end-to-end F1)    -> off
+  4. Abstention threshold tau (dev end-to-end F1)               -> 0.9
+Best dev end-to-end F1 (SNOMED CT): 0.7692.
+All choices are written to outputs/tuned.json and reused unchanged by the test run.
+
+
+-------------------------------------------------------------------------------------
+7. EVALUATION PROTOCOL (08_evaluate.py)
+-------------------------------------------------------------------------------------
+  - Data: the official 68 test notes and their 23,234 gold mentions.
+  - Entity recognition: exact span match (same note, start and end). A lenient
+    variant counts any character overlap.
+  - Linking accuracy: over spans the NER found exactly, the share whose predicted code
+    equals the gold code (abstentions count as wrong). Also reported without
+    abstention, and for CUIs (gold CUI = CUI of the gold SNOMED CT code).
+  - End-to-end: a prediction is correct only if span AND code are both correct;
+    precision, recall and F1 over (note, start, end, code).
+  - Caveat: task2a/e2e_ner.py in the earlier work scored on 10% of the TRAINING notes,
+    not the official test notes, so report.pdf numbers are not on exactly the same
+    data.
+
+
+-------------------------------------------------------------------------------------
+8. RESULTS (official test notes)
+-------------------------------------------------------------------------------------
+
+8.1 Main results
+
+  +----------------------------------------+-----------+--------+--------+
+  | Metric                                 | Precision | Recall |   F1   |
+  +----------------------------------------+-----------+--------+--------+
+  | Entity recognition, exact span         |  0.7760   | 0.7842 | 0.7801 |
+  | Entity recognition, lenient overlap    |  0.8977   | 0.9013 | 0.8995 |
+  | End-to-end, SNOMED CT (Task 2)         |  0.7845   | 0.6988 | 0.7392 |
+  | End-to-end, SNOMED CT, no abstention   |  0.7178   | 0.7253 | 0.7215 |
+  | End-to-end, UMLS CUI (Task 3)          |  0.7858   | 0.7005 | 0.7407 |
+  +----------------------------------------+-----------+--------+--------+
+
+  +----------------------------------------------------------+----------+
+  | Linking accuracy on exactly matched spans (18,220 spans)  | Accuracy |
+  +----------------------------------------------------------+----------+
+  | SNOMED CT (abstentions count as wrong)                   |  0.8911  |
+  | SNOMED CT, no abstention                                 |  0.9249  |
+  | UMLS CUI                                                 |  0.8920  |
+  +----------------------------------------------------------+----------+
+
+  Predicted mentions: 23,478 (gold: 23,234).
+
+8.2 Comparison with the earlier approaches (report.pdf)
+
+  +--------------------------------+--------+-----------+-----------+--------+
+  | Approach                       | NER F1 | Link acc  | Link acc  | E2E F1 |
+  |                                |        | SNOMED CT | CUI       |        |
+  +--------------------------------+--------+-----------+-----------+--------+
+  | A  Encoder + linker (SNOMED)   | 0.8079 |  0.5193   |    -      | 0.4196 |
+  | C  Full UMLS pipeline (best)   | 0.8137 |  0.5660   |  0.6096   | 0.4965 |
+  | look_back_ner (this work)      | 0.7801 |  0.8911   |  0.8920   | 0.7392 |
+  | change vs C                    | -0.034 |  +0.325   |  +0.282   | +0.243 |
+  +--------------------------------+--------+-----------+-----------+--------+
+  (CUI end-to-end F1 of this work: 0.7407.)
+
+  Reading the comparison:
+  - The end-to-end gain (+24 F1 points) comes from linking: accuracy went from 0.57
+    to 0.89, because of the out-of-fold training dictionary, the synonym-enriched
+    SNOMED CT index with two queries, and the context-aware listwise reranker.
+  - Exact-span NER F1 is 3.4 points lower than the report's figure. The report's
+    number was measured on held-out training notes, not on the official test notes,
+    so the two are not directly comparable, but the look-back NER on its own did not
+    show a clear gain. Most NER errors are boundary errors: lenient-overlap F1 is
+    0.90.
+
+8.3 Effect of abstention (tau = 0.9)
+  - 11.85% of all predicted spans (2,781) are left without a code.
+  - On exactly matched spans, 1,216 (6.7%) are abstained; only 50.7% of those would
+    have been linked correctly, while accuracy on the codes that are kept is 0.9548.
+  - End-to-end precision rises from 0.718 to 0.785 and recall falls from 0.725 to
+    0.699; F1 improves from 0.7215 to 0.7392.
+
+8.4 Linking accuracy by whether the surface form was seen in training
+  +----------------------------------+--------+-----------------+--------------+
+  | Matched test spans               | Count  | Acc (abstained  | Acc (no      |
+  |                                  |        | = wrong)        | abstention)  |
+  +----------------------------------+--------+-----------------+--------------+
+  | surface form seen in training    | 16,496 |     0.9177      |    0.9420    |
+  | surface form never seen          |  1,724 |     0.6363      |    0.7616    |
+  +----------------------------------+--------+-----------------+--------------+
+  Unseen forms rely on SapBERT retrieval and the reranker alone; they are the main
+  remaining linking weakness.
+
+8.5 Results by SNOMED CT semantic tag (test gold mentions)
+  +--------------------------+-------+-------------+------------+----------------+
+  | Semantic tag             | Gold  | Span recall | E2E recall | Link acc on    |
+  |                          |       |             |            | matched (raw)  |
+  +--------------------------+-------+-------------+------------+----------------+
+  | finding                  | 7,641 |   0.7780    |   0.7038   |     0.9356     |
+  | procedure                | 7,517 |   0.7905    |   0.7291   |     0.9461     |
+  | disorder                 | 4,157 |   0.8374    |   0.7409   |     0.9161     |
+  | body structure           | 2,549 |   0.7144    |   0.5645   |     0.8572     |
+  | morphologic abnormality  |   869 |   0.8412    |   0.7422   |     0.9261     |
+  | regime/therapy           |   250 |   0.5600    |   0.4440   |     0.8786     |
+  | (no tag / not in index)  |   245 |   0.6490    |   0.4122   |     0.7358     |
+  +--------------------------+-------+-------------+------------+----------------+
+  Disorders and morphologic abnormalities are easiest. Body structures ("left",
+  "right", organ names whose annotation depends on context) and regimes/therapies are
+  hardest, both for span detection and for linking.
+
+8.6 Negation and assertion results
+  Assertion categories over the 23,478 predicted mentions:
+     present 17,422 | absent (negated) 2,663 | historical 1,497 |
+     hypothetical 1,013 | possible 745 | family 138
+  - 759 mentions were recognised as intrinsically negative findings (e.g. "afebrile",
+    "no acute distress") and deliberately not negated.
+  - Most frequent negation cues: "no" (1,542), "denies" (334), "without" (135),
+    "no evidence of" (107), "not" (85), "non" (50), "negative" (41).
+  - The model vetoed 707 rule-triggered negations (P(absent) < 0.2), and added 135
+    negations where no rule fired (P(absent) >= 0.95).
+  - Gold mentions in a rule-detected negation scope: 3,172. Their span recall is
+    0.8421 and end-to-end recall 0.7604 (affirmed mentions: 0.7750 and 0.6891), so
+    keeping negated mentions does not hurt coding. Among matched gold spans that the
+    rules consider negated, 81.6% are flagged negated in the final output.
+  - Linking accuracy on matched spans flagged negated: 0.9200.
+  - The accuracy of the negation flags themselves has not been measured yet: the
+    audit sample (outputs/negation_audit.csv, 200 rows) has not been hand-labelled.
+
+
+-------------------------------------------------------------------------------------
+9. ERROR ANALYSIS
+-------------------------------------------------------------------------------------
+
+9.1 What happens to the 23,234 test gold mentions
+  +----------------------------------------------------+--------+--------+
+  | Outcome                                            | Count  | Share  |
+  +----------------------------------------------------+--------+--------+
+  | correct span and correct code                      | 16,236 | 69.9%  |
+  | span found only partially (boundary mismatch)      |  2,720 | 11.7%  |
+  | span missed entirely                               |  2,294 |  9.9%  |
+  | exact span, but abstained (no code)                |  1,216 |  5.2%  |
+  | exact span, wrong code                             |    768 |  3.3%  |
+  +----------------------------------------------------+--------+--------+
+  About 22% of gold mentions are lost in entity recognition (boundaries or misses),
+  against 8.5% in linking. Span detection, especially boundaries, is now the
+  bottleneck.
+
+  Of the 5,258 predicted spans that are not exactly a gold span, 2,857 overlap a
+  gold span (boundary errors) and 2,401 do not overlap any gold span.
+
+9.2 Typical NER errors
+  - Frequently missed: "negative", "normal", "follow up", "right", "left", "k",
+    "small", "disease", "pain", "blood glucose", "chronic", "pcp", "wound", "mild",
+    "stable".
+  - Frequent false positives: "left", "right", "mild", "normal", "glucose",
+    "negative", "pain", "no evidence", "urine", "surgery", "mch", "physical exam".
+  - The same generic words appear in both lists: whether "left", "normal" or
+    "stable" is annotated depends on annotator conventions that are not consistent in
+    the training data, so they are hard to learn.
+
+9.3 Typical linking errors (gold -> predicted)
+  - Granularity: "intubated": Insertion of endotracheal tube -> Intubation;
+    "mri": MRI of head -> MRI; "rfa": Radiofrequency ablation of lesion of liver ->
+    Radiofrequency ablation; "pain": Chest pain / Abdominal pain -> Pain. The gold
+    often uses a more specific code that is implied by the context.
+  - Near-synonyms: "fluid": Accumulation of fluid -> Effusion; "injury": Traumatic
+    injury -> Traumatic or non-traumatic injury; "iv": Administration of drug via
+    intravenous route -> Intravenous therapy.
+  - Polarity: "afebrile": gold Temperature normal -> predicted Fever (13 cases), and
+    "negative": No pathologic diagnosis -> No abnormality detected (6 cases).
+  - Ambiguous words: "clear": Normal breath sounds -> Normal state of mind.
+
+
+-------------------------------------------------------------------------------------
+10. LIMITATIONS AND POSSIBLE NEXT STEPS
+-------------------------------------------------------------------------------------
+  - Span boundaries cost the most F1. Options: a span-based NER head (e.g. SpanNER) or
+    a CRF on top of the encoder, boundary post-rules for common patterns (laterality,
+    "blood glucose", "follow up"), or training on all 204 notes for the final model.
+  - Unseen surface forms link at 0.64. Options: more reranker epochs, more hard
+    negatives, adding UMLS synonyms of the gold code to training queries, or a larger
+    candidate text (more synonyms, parent concept).
+  - Specific vs general code choice could use the context more strongly, e.g. a
+    feature for "the section/sentence mentions a body site".
+  - Negation flags are not validated against human labels yet (see 8.6).
+  - Expected performance on other hospitals' notes is lower: the dictionary and the
+    NER are tuned to this dataset's wording and annotation conventions.
+  - Comparability with report.pdf is limited by the different evaluation notes.
+
+
+-------------------------------------------------------------------------------------
+11. REPRODUCING THE RUN / FILES
+-------------------------------------------------------------------------------------
+  Hardware: 4x NVIDIA RTX 2080 Ti (11 GB), fp16 (Turing has no bf16).
+  Software: see requirements.txt (torch 2.3.1, transformers 4.44.2, ...).
+  Run:      bash run_all.sh   (or the step-by-step commands in README.md)
+
+  Trained artefacts needed for inference (outputs/):
+    ner/bioclinicalbert/, ner/biomedbert/   NER models (+ lookback_config.json)
+    reranker/                               reranker encoder + rerank_head.pt
+    index/                                  SNOMED CT index, embeddings, code->CUI map
+    mention_dict.json                       training mention dictionary
+    tuned.json                              ensemble, fusion weights, tau
+    splits.json                             fold names for the dictionary
+  Plus the pretrained SapBERT and clinical-assertion-negation-bert models from the
+  Hugging Face hub.
+
+  Final tuned settings (outputs/tuned.json):
+    ner_models      bioclinicalbert + biomedbert
+    gazetteer_rate  off
+    abstain_tau     0.9
+    fusion          reranker 1.0, dict_prob 4, fuzzy 4, others 0
+    n_cand          24

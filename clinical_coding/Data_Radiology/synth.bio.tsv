@@ -1,0 +1,4881 @@
+Patient	O	-
+ID:	O	-
+HOSP0008063	O	-
+Patient	O	-
+Name:	O	-
+BHAVIKA	O	-
+KUMER	O	-
+
+Age:	O	-
+29	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC6083778353	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+TRIPTI	O	-
+MANN	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+12/02/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Master	O	-
+health	O	-
+checkup.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Homogeneous	O	-
+echotexture.	O	-
+
+Size:	O	-
+159	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+No	O	-
+gallstones	B-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Normal	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Size:	O	-
+81	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal	O	-
+corticomedullary	O	-
+differentiation.	O	-
+
+RK	O	-
+-	O	-
+118	O	-
+x	O	-
+54	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+107	O	-
+x	O	-
+42	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Anechoic	O	-
+content.	O	-
+
+Prevoid	O	-
+:	O	-
+334	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+27	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+in	O	-
+the	O	-
+abdomen	O	-
+or	O	-
+pelvis.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+was	O	-
+detected.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP4304432	O	-
+Patient	O	-
+Name:	O	-
+NIDRA	O	-
+CHAUHAN	O	-
+
+Age:	O	-
+26	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC4451956832	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+URVASHI	O	-
+MAMMEN	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+20/09/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Pain	O	-
+abdomen	O	-
+with	O	-
+vomiting.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Echogenic	O	-
+liver	O	-
+parenchyma	O	-
+consistent	O	-
+with	O	-
+fatty	B-PROBLEM	PRESENT
+liver.	I-PROBLEM	PRESENT
+
+Hepatocystic	O	-
+ratio	O	-
+is	O	-
+increased.	O	-
+
+Size	B-PROBLEM	PRESENT
+is	I-PROBLEM	PRESENT
+145	I-PROBLEM	PRESENT
+mm	I-PROBLEM	PRESENT
+in	I-PROBLEM	PRESENT
+craniocaudal	I-PROBLEM	PRESENT
+dimension.	I-PROBLEM	PRESENT
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gallbladder	O	-
+wall	O	-
+is	O	-
+thickened	O	-
+with	O	-
+pericholecystic	O	-
+fluid.	O	-
+
+Sonographic	O	-
+features	O	-
+are	O	-
+suggestive	O	-
+of	O	-
+cholecystitis.	B-PROBLEM	PRESENT
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+is	O	-
+normal	O	-
+in	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Pancreas	O	-
+is	O	-
+normal	O	-
+in	O	-
+echotexture	O	-
+and	O	-
+size.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Spleen	O	-
+is	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+Size	O	-
+is	O	-
+91	O	-
+mm	O	-
+in	O	-
+craniocaudal	O	-
+dimension.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Kidneys	O	-
+are	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+
+RK	O	-
+-	O	-
+118	O	-
+x	O	-
+45	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+102	O	-
+x	O	-
+48	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Urinary	O	-
+bladder	O	-
+is	O	-
+well	O	-
+distended.	O	-
+
+Prevoid	O	-
+:	O	-
+226	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+63	O	-
+cc	O	-
+
+*	O	-
+RESIDUAL	O	-
+URINE	O	-
+IS	O	-
+WITHIN	O	-
+NORMAL	O	-
+LIMITS.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Sonographic	O	-
+features	O	-
+of	O	-
+fatty	O	-
+liver.	O	-
+
+*	O	-
+Sonographic	O	-
+features	O	-
+of	O	-
+cholecystitis.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP2621299	O	-
+Patient	O	-
+Name:	O	-
+RACHITA	O	-
+WAGLE	O	-
+
+Age:	O	-
+67	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC7220033224	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+RUSHIL	O	-
+ZACHARIA	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+12/01/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+107	O	-
+x	O	-
+49	O	-
+mm	O	-
+
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+the	O	-
+lower	O	-
+pole.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+106	O	-
+x	O	-
+59	O	-
+mm	O	-
+
+Hydronephrosis	B-PROBLEM	PRESENT
+seen.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Normal	O	-
+bladder	O	-
+noted.	O	-
+No	O	-
+calculi	O	-
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Normal	O	-
+uterus	O	-
+noted.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Normal	O	-
+ovaries	O	-
+noted.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+seen	O	-
+
+*	O	-
+Hydronephrosis	O	-
+seen	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP6515647	O	-
+Patient	O	-
+Name:	O	-
+WATIKA	O	-
+LAL	O	-
+
+Age:	O	-
+35	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC1341093573	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+JANAKI	O	-
+KONDA	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+17/01/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+102	O	-
+x	O	-
+42	O	-
+mm.	O	-
+DJ	B-PROBLEM	PRESENT
+STENT	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+102	O	-
+x	O	-
+57	O	-
+mm.	O	-
+Normal	O	-
+parenchyma.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Uterus	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Ovaries	O	-
+are	O	-
+normal.	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+DJ	O	-
+STENT	O	-
+noted.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP6644724	O	-
+Patient	O	-
+Name:	O	-
+UPADHRITI	O	-
+SUBRAMANIAN	O	-
+
+Age:	O	-
+47	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC5273796090	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+KRISH	O	-
+HAYER	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+01/08/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Right	O	-
+flank	O	-
+pain.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Liver	O	-
+size	O	-
+130	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Normal	O	-
+gallbladder.	O	-
+
+Gallbladder	O	-
+wall	O	-
+not	O	-
+thickened.	O	-
+
+No	O	-
+intraluminal	O	-
+calculi	O	-
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+normal	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+parenchymal	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Spleen	O	-
+size	O	-
+111	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+shows	O	-
+RENAL	B-PROBLEM	PRESENT
+CALCULUS.	I-PROBLEM	PRESENT
+
+Left	O	-
+kidney	O	-
+normal.	O	-
+
+No	O	-
+ureteric	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+RK	O	-
+-	O	-
+102	O	-
+x	O	-
+44	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+101	O	-
+x	O	-
+53	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Urinary	O	-
+bladder	O	-
+well	O	-
+distended.	O	-
+
+Prevoid	O	-
+:	O	-
+327	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+65	O	-
+cc	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+IN	O	-
+THE	O	-
+ABDOMEN	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+seen.	O	-
+
+*	O	-
+No	O	-
+ureteric	O	-
+calculus	O	-
+seen.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP5309318	O	-
+Patient	O	-
+Name:	O	-
+LIPIKA	O	-
+WADHWA	O	-
+
+Age:	O	-
+62	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC5610083167	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+PALLAVI	O	-
+DESHMUKH	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+02/09/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Loin	O	-
+pain	O	-
+with	O	-
+hematuria.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Liver	O	-
+size	O	-
+128	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Normal	O	-
+gallbladder.	O	-
+
+Wall	O	-
+not	O	-
+thickened.	O	-
+
+No	O	-
+stones	O	-
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+not	O	-
+dilated.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+pancreas.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+spleen.	O	-
+
+Size	O	-
+89	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Mild	O	-
+hydronephrosis	B-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+seen	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+No	O	-
+ureteric	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+RK	O	-
+-	O	-
+106	O	-
+x	O	-
+53	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+99	O	-
+x	O	-
+52	O	-
+mm.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Normal	O	-
+urinary	O	-
+bladder.	O	-
+
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+Prevoid	O	-
+:	O	-
+273	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+13	O	-
+cc	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+DETECTED	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Renal	O	-
+calculus	O	-
+seen.	O	-
+
+*	O	-
+Mild	O	-
+hydronephrosis	O	-
+noted.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP3553486	O	-
+Patient	O	-
+Name:	O	-
+AASHI	O	-
+VERMA	O	-
+
+Age:	O	-
+30	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC3976717957	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+SHRAVYA	O	-
+RAVEL	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+25/09/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+Size	O	-
+99	O	-
+x	O	-
+45	O	-
+mm.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+Size	O	-
+104	O	-
+x	O	-
+56	O	-
+mm.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Uterine	B-PROBLEM	PRESENT
+fibroid	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Normal.	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Uterine	O	-
+fibroid	O	-
+noted.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+in	O	-
+kidneys	O	-
+or	O	-
+urinary	O	-
+bladder.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP2883581	O	-
+Patient	O	-
+Name:	O	-
+NIDRA	O	-
+PAU	O	-
+
+Age:	O	-
+39	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC1461879268	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+ANDREW	O	-
+SANT	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+18/04/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Right	O	-
+flank	O	-
+pain.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Homogeneous	O	-
+echotexture.	O	-
+
+Normal	O	-
+size	O	-
+143	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Normal	O	-
+gallbladder	O	-
+size	O	-
+and	O	-
+wall	O	-
+thickness.	O	-
+
+No	O	-
+stones	O	-
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Normal	O	-
+common	O	-
+bile	O	-
+duct	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+homogeneous	O	-
+parenchyma.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+homogeneous	O	-
+echotexture.	O	-
+
+Normal	O	-
+size	O	-
+104	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+shows	O	-
+URETERIC	B-PROBLEM	PRESENT
+CALCULUS.	I-PROBLEM	PRESENT
+
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+
+Left	O	-
+kidney	O	-
+is	O	-
+normal.	O	-
+
+Normal	O	-
+size	O	-
+102	O	-
+x	O	-
+58	O	-
+mm.	O	-
+
+RK	O	-
+-	O	-
+118	O	-
+x	O	-
+55	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+102	O	-
+x	O	-
+58	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Well	O	-
+distended.	O	-
+
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+Prevoid	O	-
+:	O	-
+301	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+50	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen	O	-
+in	O	-
+the	O	-
+abdomen	O	-
+or	O	-
+pelvis.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+URETERIC	B-PROBLEM	PRESENT
+CALCULUS	I-PROBLEM	PRESENT
+seen.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP5618761	O	-
+Patient	O	-
+Name:	O	-
+LEENA	O	-
+CHAUDHURI	O	-
+
+Age:	O	-
+73	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC3930311344	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+AAHANA	O	-
+GADE	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+30/04/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+measures	O	-
+105	O	-
+x	O	-
+44	O	-
+mm.	O	-
+No	O	-
+renal	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Left	O	-
+kidney	O	-
+measures	O	-
+97	O	-
+x	O	-
+46	O	-
+mm.	O	-
+No	O	-
+renal	O	-
+calculus	O	-
+seen.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Urinary	O	-
+bladder	O	-
+is	O	-
+distended.	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Uterus	O	-
+is	O	-
+anteverted.	O	-
+Endometrial	O	-
+stripe	O	-
+is	O	-
+thin.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Right	B-PROBLEM	PRESENT
+ovary	I-PROBLEM	PRESENT
+shows	I-PROBLEM	PRESENT
+an	I-PROBLEM	PRESENT
+anechoic	I-PROBLEM	PRESENT
+cystic	I-PROBLEM	PRESENT
+structure	I-PROBLEM	PRESENT
+measuring	I-PROBLEM	PRESENT
+25	I-PROBLEM	PRESENT
+x	I-PROBLEM	PRESENT
+20	I-PROBLEM	PRESENT
+mm.	I-PROBLEM	PRESENT
+Left	O	-
+ovary	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+in	O	-
+the	O	-
+pelvis.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Ovarian	B-PROBLEM	PRESENT
+cyst	I-PROBLEM	PRESENT
+seen	O	-
+on	O	-
+the	O	-
+right	O	-
+side.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+in	O	-
+the	O	-
+kidneys	O	-
+or	O	-
+urinary	O	-
+bladder.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP3066970	O	-
+Patient	O	-
+Name:	O	-
+UBIKA	O	-
+SAHOTA	O	-
+
+Age:	O	-
+64	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC5871502110	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+NAVEEN	O	-
+OZA	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+23/08/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Pain	O	-
+abdomen.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Hepatomegaly	B-PROBLEM	PRESENT
+noted.	O	-
+Liver	O	-
+measures	O	-
+168	O	-
+mm	O	-
+in	O	-
+length.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Cholecystitis	B-PROBLEM	PRESENT
+noted.	O	-
+Gallbladder	O	-
+wall	O	-
+thickened.	O	-
+No	O	-
+gallstones	O	-
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+normal	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Pancreas	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Spleen	O	-
+measures	O	-
+103	O	-
+mm	O	-
+in	O	-
+length.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+
+RK	O	-
+-	O	-
+110	O	-
+x	O	-
+55	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+96	O	-
+x	O	-
+46	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Urinary	O	-
+bladder	O	-
+well	O	-
+distended.	O	-
+No	O	-
+intraluminal	O	-
+lesions	O	-
+seen.	O	-
+
+Prevoid	O	-
+:	O	-
+412	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+24	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+in	O	-
+the	O	-
+abdomen	O	-
+or	O	-
+pelvis.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Hepatomegaly.	O	-
+
+*	O	-
+Cholecystitis.	O	-
+
+*	O	-
+No	O	-
+hydronephrosis.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP6321989	O	-
+Patient	O	-
+Name:	O	-
+KEYA	O	-
+BAJWA	O	-
+
+Age:	O	-
+38	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC0595426482	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+ANIKA	O	-
+GOYAL	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+15/08/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+100	O	-
+x	O	-
+43	O	-
+mm.	O	-
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+noted.	O	-
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+104	O	-
+x	O	-
+47	O	-
+mm.	O	-
+No	O	-
+hydronephrosis	O	-
+seen.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Urinary	O	-
+bladder	O	-
+is	O	-
+distended	O	-
+with	O	-
+anechoic	O	-
+fluid.	O	-
+No	O	-
+calculi	O	-
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Uterine	B-PROBLEM	PRESENT
+leiomyoma	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Ovaries	O	-
+are	O	-
+normal.	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Uterine	O	-
+leiomyoma	O	-
+noted.	O	-
+
+*	O	-
+Renal	O	-
+calculus	O	-
+noted.	O	-
+
+*	O	-
+No	O	-
+other	O	-
+sonographic	O	-
+abnormality	O	-
+detected.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP4925418	O	-
+Patient	O	-
+Name:	O	-
+GAVIN	O	-
+KAMDAR	O	-
+
+Age:	O	-
+57	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC5035514139	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+VRISHTI	O	-
+MANDER	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+04/03/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+106	O	-
+x	O	-
+45	O	-
+mm.	O	-
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+seen.	O	-
+Double	B-PROBLEM	PRESENT
+J	I-PROBLEM	PRESENT
+stent	I-PROBLEM	PRESENT
+noted.	O	-
+No	O	-
+ureteric	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+94	O	-
+x	O	-
+58	O	-
+mm.	O	-
+No	O	-
+ureteric	O	-
+calculus	O	-
+seen.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+Size	O	-
+16	O	-
+cc.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+DETECTED	O	-
+IN	O	-
+THE	O	-
+ABDOMEN.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Renal	O	-
+calculus	O	-
+in	O	-
+the	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+Double	O	-
+J	O	-
+stent	O	-
+in	O	-
+place.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP9765390	O	-
+Patient	O	-
+Name:	O	-
+HARSHIL	O	-
+SANKARAN	O	-
+
+Age:	O	-
+42	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC0488180079	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+EIRAVATI	O	-
+SAMPATH	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+10/08/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+112	O	-
+x	O	-
+55	O	-
+mm	O	-
+
+Double	B-PROBLEM	PRESENT
+J	I-PROBLEM	PRESENT
+stent	I-PROBLEM	PRESENT
+noted.	O	-
+
+Hydronephrosis	B-PROBLEM	PRESENT
+present.	O	-
+
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+seen.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+101	O	-
+x	O	-
+55	O	-
+mm	O	-
+
+Normal	O	-
+echotexture.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+Volume	O	-
+25	O	-
+cc.	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+25	O	-
+cc	O	-
+
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+No	O	-
+free	O	-
+fluid	O	-
+noted	O	-
+in	O	-
+the	O	-
+abdomen	O	-
+or	O	-
+pelvis.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+double	O	-
+J	O	-
+stent	O	-
+noted.	O	-
+
+*	O	-
+Hydronephrosis	O	-
+of	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+Renal	O	-
+calculus	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP2366983	O	-
+Patient	O	-
+Name:	O	-
+PRISHA	O	-
+MANI	O	-
+
+Age:	O	-
+42	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC8644836782	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+CHANDANI	O	-
+SINHA	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+04/02/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Left	O	-
+flank	O	-
+pain.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Size:	O	-
+142	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gallbladder	O	-
+not	O	-
+visualized.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+normal.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+parenchymal	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+Size:	O	-
+102	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+94	O	-
+x	O	-
+57	O	-
+mm.	O	-
+
+Left	O	-
+kidney	O	-
+104	O	-
+x	O	-
+59	O	-
+mm.	O	-
+
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+left	O	-
+kidney.	O	-
+
+Simple	B-PROBLEM	PRESENT
+renal	I-PROBLEM	PRESENT
+cyst	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+left	O	-
+kidney.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Prevoid	O	-
+volume	O	-
+434	O	-
+cc.	O	-
+
+Postvoid	O	-
+volume	O	-
+56	O	-
+cc.	O	-
+
+Vesical	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Renal	O	-
+calculus	O	-
+in	O	-
+left	O	-
+kidney.	O	-
+
+*	O	-
+Simple	O	-
+renal	O	-
+cyst	O	-
+in	O	-
+left	O	-
+kidney.	O	-
+
+*	O	-
+Vesical	O	-
+calculus	O	-
+noted.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP3437151	O	-
+Patient	O	-
+Name:	O	-
+HREDHAAN	O	-
+DHILLON	O	-
+
+Age:	O	-
+38	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC0812706008	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+UTKARSH	O	-
+GADE	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+24/04/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Health	O	-
+checkup.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+160	O	-
+mm	O	-
+in	O	-
+transverse	O	-
+dimension.	O	-
+FATTY	B-PROBLEM	PRESENT
+LIVER	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Normal	O	-
+gallbladder.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+pancreas.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+101	O	-
+mm	O	-
+in	O	-
+length.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal	O	-
+kidneys.	O	-
+
+RK	O	-
+-	O	-
+118	O	-
+x	O	-
+43	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+110	O	-
+x	O	-
+57	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Prevoid	O	-
+:	O	-
+373	O	-
+cc,	O	-
+Postvoid	O	-
+:	O	-
+10	O	-
+cc.	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+19	O	-
+cc.	O	-
+
+No	O	-
+free	O	-
+fluid	O	-
+noted.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+FATTY	O	-
+LIVER	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP5636218	O	-
+Patient	O	-
+Name:	O	-
+BARKHA	O	-
+BAIL	O	-
+
+Age:	O	-
+36	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC7384279582	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+LEKHA	O	-
+TALWAR	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+20/10/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Jaundice.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Cirrhosis	B-PROBLEM	PRESENT
+of	I-PROBLEM	PRESENT
+liver	I-PROBLEM	PRESENT
+noted.	O	-
+
+Liver	O	-
+measures	O	-
+155	O	-
+mm	O	-
+in	O	-
+length.	O	-
+
+Surface	O	-
+is	O	-
+nodular.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gallstones	B-PROBLEM	PRESENT
+seen.	O	-
+
+GB	O	-
+is	O	-
+contracted.	O	-
+
+No	O	-
+pericholecystic	O	-
+fluid.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+measures	O	-
+5	O	-
+mm.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Pancreas	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Spleen	O	-
+measures	O	-
+103	O	-
+mm	O	-
+in	O	-
+length.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Kidneys	O	-
+are	O	-
+normal.	O	-
+
+RK	O	-
+-	O	-
+109	O	-
+x	O	-
+50	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+111	O	-
+x	O	-
+44	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Bladder	O	-
+is	O	-
+well	O	-
+distended.	O	-
+
+Prevoid	O	-
+:	O	-
+324	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+62	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+in	O	-
+the	O	-
+abdomen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Cirrhosis	B-PROBLEM	PRESENT
+of	I-PROBLEM	PRESENT
+liver.	I-PROBLEM	PRESENT
+
+*	O	-
+Gallstones.	B-PROBLEM	PRESENT
+
+
+Patient	O	-
+ID:	O	-
+HOSP8726830	O	-
+Patient	O	-
+Name:	O	-
+TANISH	O	-
+CHAUDRY	O	-
+
+Age:	O	-
+47	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC6589802714	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+KABIR	O	-
+SHANKAR	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+25/01/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+102	O	-
+x	O	-
+50	O	-
+mm	O	-
+
+echogenic	O	-
+focus	O	-
+consistent	O	-
+with	O	-
+RENAL	B-PROBLEM	PRESENT
+CALCULUS	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+the	O	-
+lower	O	-
+pole.	O	-
+
+cortex	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+116	O	-
+x	O	-
+52	O	-
+mm	O	-
+
+simple	O	-
+RENAL	B-PROBLEM	PRESENT
+CORTICAL	I-PROBLEM	PRESENT
+CYST	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+the	O	-
+mid	O	-
+pole.	O	-
+
+no	O	-
+other	O	-
+parenchymal	O	-
+abnormality.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+well	O	-
+distended,	O	-
+no	O	-
+intraluminal	O	-
+debris	O	-
+or	O	-
+calculus.	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+23	O	-
+cc	O	-
+
+smooth	O	-
+contour,	O	-
+normal	O	-
+echotexture.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+STATEMENT	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+RENAL	B-PROBLEM	PRESENT
+CALCULUS	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+the	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+SIMPLE	O	-
+RENAL	B-PROBLEM	PRESENT
+CORTICAL	I-PROBLEM	PRESENT
+CYST	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+the	O	-
+left	O	-
+kidney.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP1689441	O	-
+Patient	O	-
+Name:	O	-
+KAI	O	-
+RAJAN	O	-
+
+Age:	O	-
+44	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC7649590039	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+LAKSHMI	O	-
+MUNSHI	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+12/01/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Pain	O	-
+in	O	-
+right	O	-
+upper	O	-
+abdomen.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+129	O	-
+mm	O	-
+
+Normal	O	-
+echotexture.	O	-
+
+No	O	-
+focal	O	-
+lesion	O	-
+seen.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+38	O	-
+mm	O	-
+
+Acute	O	-
+cholecystitis	B-PROBLEM	PRESENT
+present.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+4	O	-
+mm	O	-
+
+Patent.	O	-
+
+No	O	-
+dilation	O	-
+seen.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+15	O	-
+mm	O	-
+
+Normal	O	-
+echotexture.	O	-
+
+No	O	-
+focal	O	-
+lesion	O	-
+seen.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+98	O	-
+mm	O	-
+
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+No	O	-
+focal	O	-
+lesion	O	-
+seen.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+No	O	-
+hydronephrosis	O	-
+or	O	-
+calculus	O	-
+seen.	O	-
+
+RK	O	-
+-	O	-
+113	O	-
+x	O	-
+44	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+105	O	-
+x	O	-
+42	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+Prevoid	O	-
+:	O	-
+328	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+32	O	-
+cc	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+15	O	-
+cc	O	-
+
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+*	O	-
+No	O	-
+free	B-PROBLEM	NEGATED
+intraperitoneal	I-PROBLEM	NEGATED
+fluid	I-PROBLEM	NEGATED
+seen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Cholecystitis	B-PROBLEM	PRESENT
+present.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+was	O	-
+detected	O	-
+in	O	-
+other	O	-
+organs.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP1162128	O	-
+Patient	O	-
+Name:	O	-
+MEKHALA	O	-
+DHAWAN	O	-
+
+Age:	O	-
+34	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC7269849261	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+DARSH	O	-
+GROVER	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+18/06/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Routine	O	-
+screening.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Liver	O	-
+measures	O	-
+155	O	-
+mm.	O	-
+Fatty	B-PROBLEM	PRESENT
+liver	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gall	O	-
+bladder	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Pancreas	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Spleen	O	-
+measures	O	-
+103	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Kidneys	O	-
+are	O	-
+normal.	O	-
+
+RK	O	-
+-	O	-
+111	O	-
+x	O	-
+55	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+106	O	-
+x	O	-
+47	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Bladder	O	-
+is	O	-
+normal.	O	-
+
+Prevoid	O	-
+:	O	-
+437	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+16	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+noted.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Fatty	O	-
+liver	O	-
+noted.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+was	O	-
+detected.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP3619620	O	-
+Patient	O	-
+Name:	O	-
+TURVI	O	-
+SURA	O	-
+
+Age:	O	-
+51	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC0254551610	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+EDHITHA	O	-
+RAM	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+06/04/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Pain	O	-
+abdomen.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Liver	O	-
+measures	O	-
+136	O	-
+mm	O	-
+in	O	-
+length.	O	-
+Fatty	B-PROBLEM	PRESENT
+liver	I-PROBLEM	PRESENT
+seen.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gallbladder	O	-
+wall	O	-
+is	O	-
+thickened.	O	-
+Probable	O	-
+cholecystitis.	B-PROBLEM	UNCERTAIN
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Pancreas	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Spleen	O	-
+measures	O	-
+145	O	-
+mm	O	-
+in	O	-
+length.	O	-
+Splenomegaly	B-PROBLEM	PRESENT
+seen.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+measures	O	-
+117	O	-
+x	O	-
+46	O	-
+mm.	O	-
+Left	O	-
+kidney	O	-
+measures	O	-
+100	O	-
+x	O	-
+55	O	-
+mm.	O	-
+No	O	-
+renal	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Bladder	O	-
+is	O	-
+distended.	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+Prevoid	O	-
+:	O	-
+376	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+36	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen	O	-
+in	O	-
+the	O	-
+abdomen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Fatty	O	-
+liver	O	-
+seen.	O	-
+
+*	O	-
+Probable	O	-
+cholecystitis.	O	-
+
+*	O	-
+Splenomegaly	O	-
+seen.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+in	O	-
+the	O	-
+urinary	O	-
+bladder.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP3216655	O	-
+Patient	O	-
+Name:	O	-
+ORINDER	O	-
+SACHDEV	O	-
+
+Age:	O	-
+51	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC4699068931	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+EIRAVATI	O	-
+DESHMUKH	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+13/02/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Health	O	-
+checkup.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Echogenic	O	-
+liver	O	-
+parenchyma	O	-
+consistent	O	-
+with	O	-
+fatty	B-PROBLEM	PRESENT
+liver.	I-PROBLEM	PRESENT
+
+Liver	O	-
+size	O	-
+130	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+No	O	-
+gallstones	B-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+normal.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal.	O	-
+
+Spleen	O	-
+size	O	-
+112	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal.	O	-
+
+RK	O	-
+-	O	-
+99	O	-
+x	O	-
+51	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+112	O	-
+x	O	-
+53	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Normal.	O	-
+
+Prevoid	O	-
+:	O	-
+227	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+25	O	-
+cc	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+Prostate	O	-
+noted	O	-
+20	O	-
+cc.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Fatty	B-PROBLEM	PRESENT
+liver.	I-PROBLEM	PRESENT
+
+
+Patient	O	-
+ID:	O	-
+HOSP2273477	O	-
+Patient	O	-
+Name:	O	-
+AVNI	O	-
+VALA	O	-
+
+Age:	O	-
+33	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC6109619658	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+LUCKY	O	-
+RANGANATHAN	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+27/06/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+measures	O	-
+103	O	-
+x	O	-
+56	O	-
+mm.	O	-
+
+Hypoechoic	O	-
+renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Left	O	-
+kidney	O	-
+measures	O	-
+114	O	-
+x	O	-
+42	O	-
+mm.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Uterus	O	-
+is	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+morphology.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Right	O	-
+adnexa	O	-
+shows	O	-
+a	O	-
+functional	B-PROBLEM	PRESENT
+ovarian	I-PROBLEM	PRESENT
+cyst.	I-PROBLEM	PRESENT
+
+No	O	-
+free	O	-
+fluid	O	-
+in	O	-
+the	O	-
+pouch	O	-
+of	O	-
+Douglas.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+seen	O	-
+in	O	-
+the	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+Functional	B-PROBLEM	PRESENT
+ovarian	I-PROBLEM	PRESENT
+cyst	I-PROBLEM	PRESENT
+seen	O	-
+in	O	-
+the	O	-
+right	O	-
+adnexa.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP9226829	O	-
+Patient	O	-
+Name:	O	-
+QARIN	O	-
+BAHL	O	-
+
+Age:	O	-
+62	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC6829659883	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+ARYA	O	-
+RANA	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+24/03/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Routine	O	-
+screening.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Hepatic	O	-
+size	O	-
+152	O	-
+mm	O	-
+in	O	-
+longitudinal	O	-
+axis.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gallbladder	O	-
+not	O	-
+visualized.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+normal	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+echotexture	O	-
+and	O	-
+contour.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+Size	O	-
+81	O	-
+mm	O	-
+in	O	-
+longitudinal	O	-
+axis.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Both	O	-
+kidneys	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+RK	O	-
+-	O	-
+115	O	-
+x	O	-
+47	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+110	O	-
+x	O	-
+53	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Prevoid	O	-
+volume	O	-
+321	O	-
+cc.	O	-
+Postvoid	O	-
+volume	O	-
+16	O	-
+cc.	O	-
+
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+Prostate	O	-
+noted.	O	-
+Volume	O	-
+20	O	-
+cc.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+DETECTED	O	-
+IN	O	-
+THE	O	-
+ABDOMINAL	O	-
+CAVITY.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP9438310	O	-
+Patient	O	-
+Name:	O	-
+DIYA	O	-
+RAVAL	O	-
+
+Age:	O	-
+60	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC7634286584	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+VIDHI	O	-
+VENKATARAMAN	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+16/07/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Right	O	-
+flank	O	-
+pain.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Size:	O	-
+154	O	-
+mm	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Normal	O	-
+size	O	-
+and	O	-
+wall	O	-
+thickness.	O	-
+
+No	O	-
+gallstones	O	-
+or	O	-
+sludge	O	-
+seen.	O	-
+
+No	O	-
+pericholecystic	O	-
+fluid.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+not	O	-
+dilated.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+Size:	O	-
+108	O	-
+mm	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+98	O	-
+x	O	-
+42	O	-
+mm.	O	-
+Left	O	-
+kidney	O	-
+96	O	-
+x	O	-
+54	O	-
+mm.	O	-
+
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+
+Renal	B-PROBLEM	PRESENT
+calculus	I-PROBLEM	PRESENT
+noted	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Well	O	-
+distended.	O	-
+
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+Prevoid	O	-
+:	O	-
+453	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+10	O	-
+cc	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+DETECTED	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Renal	O	-
+calculus	O	-
+noted	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+elsewhere.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP8162500	O	-
+Patient	O	-
+Name:	O	-
+NACHIKET	O	-
+SARAN	O	-
+
+Age:	O	-
+52	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC3793597434	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+RYAN	O	-
+NAGI	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+02/04/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Routine	O	-
+screening.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Homogeneous	O	-
+echotexture.	O	-
+
+Size	O	-
+159	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Multiple	O	-
+gallstones	B-PROBLEM	PRESENT
+noted.	O	-
+
+Wall	O	-
+not	O	-
+thickened.	O	-
+
+No	O	-
+pericholecystic	O	-
+fluid.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Normal	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Size	O	-
+91	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal	O	-
+corticomedullary	O	-
+differentiation.	O	-
+
+No	O	-
+hydronephrosis.	O	-
+
+No	O	-
+calculus.	O	-
+
+RK	O	-
+-	O	-
+106	O	-
+x	O	-
+58	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+98	O	-
+x	O	-
+44	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Well	O	-
+distended.	O	-
+
+No	O	-
+wall	O	-
+thickening.	O	-
+
+No	O	-
+calculus.	O	-
+
+Prevoid	O	-
+:	O	-
+313	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+56	O	-
+cc	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+Prostate	O	-
+gland	O	-
+noted.	O	-
+
+Size	O	-
+25	O	-
+cc.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+IN	O	-
+THE	O	-
+ABDOMINAL	O	-
+CAVITY	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Gallstones	B-PROBLEM	PRESENT
+seen.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP7436906	O	-
+Patient	O	-
+Name:	O	-
+DEVIKA	O	-
+REGE	O	-
+
+Age:	O	-
+51	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC8225807360	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+NATHANIEL	O	-
+SARAN	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+20/06/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Routine	O	-
+screening.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Homogeneous	O	-
+echotexture.	O	-
+Size	O	-
+130	O	-
+mm.	O	-
+No	O	-
+focal	O	-
+lesion.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Gallbladder	O	-
+contains	O	-
+multiple	O	-
+hyperechoic	O	-
+foci	O	-
+with	O	-
+posterior	O	-
+shadowing	O	-
+consistent	O	-
+with	O	-
+GALLSTONES.	B-PROBLEM	PRESENT
+Wall	O	-
+not	O	-
+thickened.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+not	O	-
+dilated.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+echotexture	O	-
+and	O	-
+contour.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+Size	O	-
+91	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+No	O	-
+hydronephrosis.	O	-
+No	O	-
+renal	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+RK	O	-
+-	O	-
+101	O	-
+x	O	-
+43	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+99	O	-
+x	O	-
+56	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Well	O	-
+distended.	O	-
+Prevoid	O	-
+:	O	-
+251	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+53	O	-
+cc	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Multiple	O	-
+GALLSTONES	B-PROBLEM	PRESENT
+seen	O	-
+in	O	-
+the	O	-
+gallbladder.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+in	O	-
+the	O	-
+remaining	O	-
+organs.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP1075420	O	-
+Patient	O	-
+Name:	O	-
+NANDINI	O	-
+SHARAF	O	-
+
+Age:	O	-
+48	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC4717125839	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+DARPAN	O	-
+VIRK	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+16/06/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+Size	O	-
+117	O	-
+x	O	-
+54	O	-
+mm.	O	-
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+Size	O	-
+101	O	-
+x	O	-
+54	O	-
+mm.	O	-
+No	O	-
+hydronephrosis	O	-
+seen.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Well	O	-
+distended.	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Uterus	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+morphology.	O	-
+Endometrial	O	-
+stripe	O	-
+is	O	-
+thin.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+A	O	-
+functional	B-PROBLEM	PRESENT
+ovarian	I-PROBLEM	PRESENT
+cyst	I-PROBLEM	PRESENT
+noted	O	-
+on	O	-
+the	O	-
+right	O	-
+ovary	O	-
+measuring	O	-
+35	O	-
+x	O	-
+28	O	-
+mm.	O	-
+Left	O	-
+ovary	O	-
+is	O	-
+normal.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+seen	O	-
+in	O	-
+the	O	-
+pouch	O	-
+of	O	-
+douglas.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Functional	O	-
+ovarian	O	-
+cyst	O	-
+seen	O	-
+on	O	-
+the	O	-
+right.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+in	O	-
+the	O	-
+kidneys	O	-
+or	O	-
+urinary	O	-
+bladder.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP0590693	O	-
+Patient	O	-
+Name:	O	-
+YASHODA	O	-
+ANAND	O	-
+
+Age:	O	-
+35	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC2567103922	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+YAUVANI	O	-
+PANT	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+09/04/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Abdominal	O	-
+distension.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+The	O	-
+liver	O	-
+is	O	-
+enlarged	O	-
+and	O	-
+measures	O	-
+129	O	-
+mm	O	-
+in	O	-
+length.	O	-
+There	O	-
+is	O	-
+evidence	O	-
+of	O	-
+CIRRHOSIS	B-PROBLEM	PRESENT
+OF	I-PROBLEM	PRESENT
+LIVER.	I-PROBLEM	PRESENT
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+The	O	-
+gallbladder	O	-
+is	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+wall	O	-
+thickness.	O	-
+No	O	-
+stones	O	-
+seen.	O	-
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Common	O	-
+bile	O	-
+duct	O	-
+is	O	-
+normal	O	-
+in	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+The	O	-
+pancreas	O	-
+is	O	-
+normal	O	-
+in	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+The	O	-
+spleen	O	-
+is	O	-
+enlarged	O	-
+and	O	-
+measures	O	-
+161	O	-
+mm	O	-
+in	O	-
+length.	O	-
+SPLENOMEGALY	B-PROBLEM	PRESENT
+is	O	-
+noted.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Right	O	-
+kidney	O	-
+measures	O	-
+103	O	-
+x	O	-
+56	O	-
+mm.	O	-
+Left	O	-
+kidney	O	-
+measures	O	-
+118	O	-
+x	O	-
+46	O	-
+mm.	O	-
+A	O	-
+SIMPLE	B-PROBLEM	PRESENT
+RENAL	I-PROBLEM	PRESENT
+CYST	I-PROBLEM	PRESENT
+is	O	-
+noted	O	-
+in	O	-
+the	O	-
+right	O	-
+kidney.	O	-
+
+RK	O	-
+-	O	-
+103	O	-
+x	O	-
+56	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+118	O	-
+x	O	-
+46	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+The	O	-
+urinary	O	-
+bladder	O	-
+is	O	-
+well	O	-
+distended.	O	-
+
+Prevoid	O	-
+:	O	-
+385	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+20	O	-
+cc	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen	O	-
+in	O	-
+the	O	-
+abdomen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+CIRRHOSIS	O	-
+OF	O	-
+LIVER	O	-
+noted.	O	-
+
+*	O	-
+SPLENOMEGALY	O	-
+noted.	O	-
+
+*	O	-
+SIMPLE	O	-
+RENAL	O	-
+CYST	O	-
+noted	O	-
+in	O	-
+the	O	-
+right	O	-
+kidney.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP1850644	O	-
+Patient	O	-
+Name:	O	-
+GIRIK	O	-
+PADMANABHAN	O	-
+
+Age:	O	-
+63	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC5535735972	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+NIKITA	O	-
+NAYAK	O	-
+
+Study:	O	-
+Ultrasound	O	-
+Abdomen	O	-
+
+Study	O	-
+Date:	O	-
+13/09/2026	O	-
+
+ULTRASONOGRAPHY	O	-
+ABDOMEN	O	-
+
+*	O	-
+INDICATION	O	-
+:	O	-
+Routine	O	-
+screening.	O	-
+
+*	O	-
+LIVER	O	-
+:	O	-
+Normal	O	-
+homogeneous	O	-
+echotexture.	O	-
+
+Size	O	-
+149	O	-
+mm.	O	-
+
+*	O	-
+G	O	-
+B	O	-
+:	O	-
+Multiple	B-PROBLEM	PRESENT
+hyperechoic	I-PROBLEM	PRESENT
+foci	I-PROBLEM	PRESENT
+with	I-PROBLEM	PRESENT
+posterior	I-PROBLEM	PRESENT
+shadowing	I-PROBLEM	PRESENT
+noted.	I-PROBLEM	PRESENT
+
+Diagnosis	O	-
+of	O	-
+cholelithiasis.	B-PROBLEM	PRESENT
+
+*	O	-
+C	O	-
+B	O	-
+D	O	-
+:	O	-
+Normal	O	-
+caliber.	O	-
+
+*	O	-
+PANCREAS	O	-
+:	O	-
+Normal	O	-
+echotexture	O	-
+and	O	-
+contour.	O	-
+
+*	O	-
+SPLEEN	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+
+Size	O	-
+94	O	-
+mm.	O	-
+
+*	O	-
+KIDNEYS	O	-
+:	O	-
+Normal	O	-
+corticomedullary	O	-
+differentiation.	O	-
+
+No	O	-
+hydronephrosis	O	-
+or	O	-
+calculi.	O	-
+
+RK	O	-
+-	O	-
+104	O	-
+x	O	-
+46	O	-
+mm,	O	-
+LK	O	-
+-	O	-
+114	O	-
+x	O	-
+42	O	-
+mm	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Good	O	-
+distension.	O	-
+
+Prevoid	O	-
+:	O	-
+426	O	-
+cc	O	-
+
+Postvoid	O	-
+:	O	-
+24	O	-
+cc	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+Normal	O	-
+size	O	-
+and	O	-
+echotexture.	O	-
+
+Size	O	-
+25	O	-
+cc.	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+noted	O	-
+in	O	-
+the	O	-
+abdomen	O	-
+or	O	-
+pelvis.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Cholelithiasis	B-PROBLEM	PRESENT
+noted.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+in	O	-
+other	O	-
+visualized	O	-
+abdominal	O	-
+organs.	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP2372963	O	-
+Patient	O	-
+Name:	O	-
+NATHANIEL	O	-
+DARA	O	-
+
+Age:	O	-
+82	O	-
+Sex:	O	-
+M	O	-
+
+Accession	O	-
+Number:	O	-
+ACC4460832903	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+BRIJESH	O	-
+BAHRI	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+19/10/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+No	O	-
+hydronephrosis	B-PROBLEM	NEGATED
+seen.	O	-
+Size	O	-
+106	O	-
+x	O	-
+56	O	-
+mm.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Normal	O	-
+echotexture.	O	-
+No	O	-
+hydronephrosis	O	-
+seen.	O	-
+Size	O	-
+110	O	-
+x	O	-
+50	O	-
+mm.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+No	O	-
+vesical	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+PROSTATE	O	-
+:	O	-
+Benign	B-PROBLEM	PRESENT
+prostatic	I-PROBLEM	PRESENT
+hyperplasia	I-PROBLEM	PRESENT
+noted.	O	-
+Prostatomegaly	B-PROBLEM	PRESENT
+noted.	O	-
+Volume	O	-
+66	O	-
+cc.	O	-
+
+*	O	-
+No	O	-
+free	O	-
+fluid	O	-
+seen	O	-
+in	O	-
+the	O	-
+abdomen.	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+Benign	O	-
+prostatic	O	-
+hyperplasia	O	-
+
+
+Patient	O	-
+ID:	O	-
+HOSP2550313	O	-
+Patient	O	-
+Name:	O	-
+CHASMUM	O	-
+MITAL	O	-
+
+Age:	O	-
+36	O	-
+Sex:	O	-
+F	O	-
+
+Accession	O	-
+Number:	O	-
+ACC2742984286	O	-
+
+Modality:	O	-
+US	O	-
+
+Referring	O	-
+Physician:	O	-
+Dr.	O	-
+YASHICA	O	-
+AGARWAL	O	-
+
+Study:	O	-
+Ultrasound	O	-
+KUB	O	-
+(Kidneys	O	-
+Ureters	O	-
+Bladder)	O	-
+
+Study	O	-
+Date:	O	-
+31/08/2026	O	-
+
+ULTRASOUND	O	-
+K	O	-
+U	O	-
+B	O	-
+
+*	O	-
+FINDINGS	O	-
+:	O	-
+
+*	O	-
+Right	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+104	O	-
+x	O	-
+42	O	-
+mm.	O	-
+DJ	B-PROBLEM	PRESENT
+STENT	I-PROBLEM	PRESENT
+noted.	O	-
+Simple	B-PROBLEM	PRESENT
+renal	I-PROBLEM	PRESENT
+cyst	I-PROBLEM	PRESENT
+seen.	O	-
+Mild	O	-
+hydronephrosis	B-PROBLEM	PRESENT
+present.	O	-
+No	O	-
+renal	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	O	-
+
+*	O	-
+Left	O	-
+kidney	O	-
+:	O	-
+Size	O	-
+120	O	-
+x	O	-
+49	O	-
+mm.	O	-
+Normal	O	-
+echotexture.	O	-
+No	O	-
+hydronephrosis.	O	-
+
+*	O	-
+URINARY	O	-
+BLADDER	O	-
+:	O	-
+Normal.	O	-
+No	B-PROBLEM	NEGATED
+calculus	I-PROBLEM	NEGATED
+seen.	I-PROBLEM	NEGATED
+
+*	O	-
+UTERUS	O	-
+:	O	-
+Normal.	O	-
+
+*	O	-
+OVARIES	O	-
+:	O	-
+Normal.	O	-
+
+*	O	-
+NO	O	-
+FREE	O	-
+FLUID	O	-
+IN	O	-
+PELVIS	O	-
+
+IMPRESSION	O	-
+:	O	-
+
+*	O	-
+DJ	O	-
+STENT	O	-
+noted	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+Simple	O	-
+renal	O	-
+cyst	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+Mild	O	-
+hydronephrosis	O	-
+in	O	-
+right	O	-
+kidney.	O	-
+
+*	O	-
+No	O	-
+sonographic	O	-
+abnormality	O	-
+detected	O	-
+in	O	-
+left	O	-
+kidney,	O	-
+urinary	O	-
+bladder,	O	-
+uterus,	O	-
+or	O	-
+ovaries.	O	-
+
+

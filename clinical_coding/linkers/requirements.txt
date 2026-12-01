@@ -1,0 +1,15 @@
+# linkers/cpu: same as ../requirements.txt plus scikit-learn (TF-IDF retrieval, GBDT ranker).
+# Install torch first from the CUDA wheel index (see ../requirements.txt); the CPU linker itself does not
+# use torch, the sapbert_ce linker and the pipelines do. crf_ner's environment already has scikit-learn
+# through sklearn-crfsuite; `pip install scikit-learn==1.5.2` on top of it is enough.
+torch==2.3.1
+transformers==4.44.2
+accelerate==0.33.0
+datasets==2.21.0
+seqeval==1.2.2
+numpy==1.26.4
+pandas==2.2.2
+pyarrow==17.0.0
+tqdm>=4.66
+safetensors>=0.4.3
+scikit-learn==1.5.2

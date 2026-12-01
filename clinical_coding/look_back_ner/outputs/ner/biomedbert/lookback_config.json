@@ -1,0 +1,7 @@
+{
+ "max_length": 512,
+ "focus": 256,
+ "lookback": 128,
+ "max_header": 16,
+ "use_section": true
+}

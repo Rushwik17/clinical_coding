@@ -1,0 +1,15 @@
+# Python 3.10 / 3.11.  RTX 2080 Ti = Turing (sm_75): fp16 yes, bf16 no.
+# Install torch first from the CUDA wheel index that matches your driver, e.g.
+#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121   (driver >= 530)
+#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu118   (driver >= 450/520)
+# then:  pip install -r requirements.txt
+torch==2.3.1
+transformers==4.44.2
+accelerate==0.33.0
+datasets==2.21.0
+seqeval==1.2.2
+numpy==1.26.4
+pandas==2.2.2
+pyarrow==17.0.0
+tqdm>=4.66
+safetensors>=0.4.3

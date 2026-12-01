@@ -1,0 +1,27 @@
+{
+ "ner_models": [
+  "outputs/ner/crf"
+ ],
+ "gazetteer_rate": 0.7,
+ "abstain_tau": 0.9,
+ "fusion": {
+  "dict_prob": 4,
+  "dict_logcnt": 0,
+  "sap": 0,
+  "fuzzy": 4,
+  "prior": 0,
+  "ce": 1.0
+ },
+ "n_cand": 24,
+ "reranker": "outputs/reranker",
+ "sapbert": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+ "dev_linking": {
+  "dictionary_then_sapbert": 0.8794951590594744,
+  "sapbert_only": 0.6595781466113416,
+  "reranker_only": 0.8879668049792531,
+  "fused_best": 0.9038727524204703,
+  "gold_in_candidates": 0.9704356846473029
+ },
+ "dev_ner_f1": 0.7847204217440152,
+ "dev_e2e_f1": 0.7582319255547602
+}

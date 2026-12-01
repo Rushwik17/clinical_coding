@@ -1,0 +1,16 @@
+{
+ "dev_gold_in_cands": 0.9655947441217151,
+ "dev_acc": 0.8746542185338866,
+ "dev_acc_dict_then_tfidf": 0.8504495159059474,
+ "test_gold_in_cands": 0.9624687957303951,
+ "test_acc_all_gold": 0.8507790307308255,
+ "test_acc_on_lookback_matched": 0.8980241492864983,
+ "bert_linker_acc_on_lookback_matched": 0.9249176728869374,
+ "n_lookback_matched": 18220,
+ "cpu_acc_seen_form": 0.9302451659538582,
+ "bert_acc_seen_form": 0.9415095476176134,
+ "n_seen_form": 16601,
+ "cpu_acc_unseen_form": 0.5676343421865349,
+ "bert_acc_unseen_form": 0.7547869054972205,
+ "n_unseen_form": 1619
+}

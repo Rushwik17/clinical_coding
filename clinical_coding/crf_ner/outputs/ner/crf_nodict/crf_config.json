@@ -1,0 +1,12 @@
+{
+ "model": "crf",
+ "c1": 0.25,
+ "c2": 0.05,
+ "max_iterations": 200,
+ "use_dictionary": false,
+ "dev_precision": 0.7797608733321781,
+ "dev_recall": 0.7780082987551867,
+ "dev_f1": 0.7788836001730853,
+ "train_minutes": 0.7,
+ "n_features": 61460
+}
